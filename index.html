@@ -12,17 +12,18 @@
         }
 
         :root {
-            --charcoal: #2F2F2F;
+            --charcoal: #1A1A1A;
             --orange: #FF6B35;
-            --light-gray: #4A4A4A;
+            --light-gray: #2F2F2F;
             --white: #FFFFFF;
             --orange-hover: #E55A2B;
-            --dark-charcoal: #1A1A1A;
+            --dark-charcoal: #101010;
+            --glow-color: rgba(255, 107, 53, 0.5);
         }
 
         body {
             font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, var(--charcoal) 0%, var(--dark-charcoal) 100%);
+            background: var(--dark-charcoal);
             color: var(--white);
             overflow-x: hidden;
         }
@@ -32,11 +33,12 @@
             position: fixed;
             top: 0;
             width: 100%;
-            background: rgba(47, 47, 47, 0.95);
+            background: rgba(16, 16, 16, 0.8);
             backdrop-filter: blur(10px);
             padding: 1rem 2rem;
             z-index: 1000;
             transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
         }
 
         .nav-container {
@@ -99,26 +101,14 @@
             justify-content: center;
             text-align: center;
             position: relative;
-            background: linear-gradient(135deg, var(--charcoal) 0%, var(--dark-charcoal) 100%);
+            background: radial-gradient(ellipse at center, var(--charcoal) 0%, var(--dark-charcoal) 70%);
         }
 
-        .hero::before {
-            content: '';
+        #particles-js {
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23FF6B35" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>') repeat;
-            animation: float 20s infinite linear;
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px) translateX(0px); }
-            25% { transform: translateY(-10px) translateX(5px); }
-            50% { transform: translateY(0px) translateX(10px); }
-            75% { transform: translateY(10px) translateX(5px); }
-            100% { transform: translateY(0px) translateX(0px); }
+            width: 100%;
+            height: 100%;
+            z-index: 1;
         }
 
         .hero-content {
@@ -151,8 +141,12 @@
         }
 
         @keyframes glow {
-            from { filter: drop-shadow(0 0 5px var(--orange)); }
-            to { filter: drop-shadow(0 0 20px var(--orange)); }
+            from {
+                text-shadow: 0 0 5px var(--glow-color), 0 0 10px var(--glow-color), 0 0 15px var(--glow-color);
+            }
+            to {
+                text-shadow: 0 0 10px var(--glow-color), 0 0 20px var(--glow-color), 0 0 30px var(--glow-color);
+            }
         }
 
         .hero p {
@@ -171,28 +165,20 @@
             font-weight: bold;
             transition: all 0.3s ease;
             box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+            border: 2px solid transparent;
         }
 
         .cta-button:hover {
             transform: translateY(-3px);
             box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+            background: transparent;
+            border: 2px solid var(--orange);
         }
 
         /* Services Section */
         .services {
             padding: 5rem 2rem;
-            background: var(--charcoal);
-            position: relative;
-        }
-
-        .services::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--orange), transparent);
+            background: var(--dark-charcoal);
         }
 
         .container {
@@ -225,55 +211,74 @@
             overflow: hidden;
         }
 
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255, 107, 53, 0.1), transparent);
-            transform: rotate(45deg);
-            transition: all 0.5s ease;
-            opacity: 0;
-        }
-
-        .service-card:hover::before {
-            opacity: 1;
-            animation: shimmer 1s ease-in-out;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
-        }
-
         .service-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border-color: var(--orange);
         }
 
         .service-icon {
-            width: 80px;
-            height: 80px;
-            background: var(--orange);
-            border-radius: 50%;
-            margin: 0 auto 1rem;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--orange);
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 5rem 2rem;
+            background: var(--charcoal);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--white);
             display: flex;
-            align-items: center;
+            flex-direction: column;
             justify-content: center;
-            font-size: 2rem;
-            transition: all 0.3s ease;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            text-align: center;
+            padding: 1rem;
         }
 
-        .service-card:hover .service-icon {
-            transform: rotate(360deg) scale(1.1);
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
         }
-
+        
         /* About Section */
         .about {
             padding: 5rem 2rem;
-            background: linear-gradient(135deg, var(--dark-charcoal) 0%, var(--charcoal) 100%);
+            background: var(--dark-charcoal);
         }
 
         .about-content {
@@ -346,13 +351,17 @@
             color: var(--white);
             font-size: 1rem;
             transition: all 0.3s ease;
+            border: 2px solid transparent;
         }
 
         .contact-form input:focus,
         .contact-form textarea:focus {
             outline: none;
             box-shadow: 0 0 0 2px var(--orange);
+            background: var(--charcoal);
         }
+
+
 
         .contact-form textarea {
             min-height: 120px;
@@ -394,105 +403,93 @@
             }
         }
 
-        /* Animations */
-        .fade-in {
-            animation: fadeIn 1s ease-in;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .slide-in-left {
-            animation: slideInLeft 1s ease-out;
-        }
-
-        @keyframes slideInLeft {
-            from {
-                transform: translateX(-100px);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
     <nav>
         <div class="nav-container">
             <a href="#" class="logo">Effect 31</a>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Our Work</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <section id="home" class="hero">
+        <div id="particles-js"></div>
         <div class="hero-content">
-            <h1>Effect 31</h1>
-            <p>Transforming businesses with cutting-edge AI and machine learning solutions. We deliver custom software that drives real results and competitive advantage.</p>
-            <a href="#contact" class="cta-button">Start Your AI Journey</a>
+            <h1>Artistry, Amplified.</h1>
+            <p>We believe the most powerful ideas are human. Our AI is the collaborator that brings them to life. From iconic brand identities to breathtaking digital art, we partner with you to turn your unique vision into something extraordinary.</p>
+            <a href="#contact" class="cta-button">Bring Your Vision to Life</a>
         </div>
     </section>
 
-    <!-- Services Section -->
     <section id="services" class="services">
         <div class="container">
-            <h2 class="section-title">Our Services</h2>
+            <h2 class="section-title">How We Amplify Your Vision</h2>
             <div class="services-grid">
                 <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Brand & Logo Design</h3>
+                    <p>Your brand has a soul. We combine strategic design with AI-powered exploration to create a logo and identity that tells its unique story.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>AI-Enhanced Art</h3>
+                    <p>Partner with our AI to create what's never been seen before. We guide the artistic process, generating bespoke visuals and creative assets that truly resonate.</p>
+                </div>
+                <div class="service-card">
                     <div class="service-icon">🤖</div>
-                    <h3>Custom AI Development</h3>
-                    <p>Tailored artificial intelligence solutions designed specifically for your business needs and industry requirements.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">📊</div>
-                    <h3>Machine Learning Models</h3>
-                    <p>Advanced predictive models and algorithms that learn from your data to provide actionable insights and automation.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🔍</div>
-                    <h3>Data Analytics</h3>
-                    <p>Comprehensive data analysis and visualization tools to help you make informed, data-driven business decisions.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">⚡</div>
-                    <h3>AI Integration</h3>
-                    <p>Seamless integration of AI capabilities into your existing systems and workflows for enhanced efficiency.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🛡️</div>
-                    <h3>AI Consulting</h3>
-                    <p>Strategic guidance on AI implementation, from concept to deployment, ensuring optimal ROI and performance.</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🔧</div>
-                    <h3>Maintenance & Support</h3>
-                    <p>Ongoing support, monitoring, and optimization of your AI systems to ensure peak performance and reliability.</p>
+                    <h3>Generative Design Systems</h3>
+                    <p>Beyond a single design lies a universe of possibilities. We use generative AI to co-create entire visual systems, patterns, and brand assets as dynamic as your vision.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2 class="section-title">Recent Collaborations</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/500x400.png?text=Logo+Project+1" alt="Portfolio Item 1">
+                    <div class="portfolio-overlay">
+                        <h3>Creative Branding</h3>
+                        <p>Logo design for a tech startup.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/500x400.png?text=AI+Art+Project+1" alt="Portfolio Item 2">
+                    <div class="portfolio-overlay">
+                        <h3>AI Generative Art</h3>
+                        <p>Album cover art for a musician.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/500x400.png?text=Logo+Project+2" alt="Portfolio Item 3">
+                    <div class="portfolio-overlay">
+                        <h3>Modern Logo</h3>
+                        <p>Rebranding for a coffee shop.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="about" class="about">
         <div class="container">
             <div class="about-content">
-                <div class="about-text slide-in-left">
-                    <h2>Why Choose Effect 31?</h2>
-                    <p>We are a team of experienced AI engineers, data scientists, and software developers passionate about leveraging artificial intelligence to solve real-world business challenges.</p>
-                    <p>Our approach combines cutting-edge technology with deep industry expertise to deliver solutions that not only work but drive measurable business value.</p>
-                    <p>From startups to enterprise organizations, we've helped companies across various industries harness the power of AI to gain competitive advantages and achieve their goals.</p>
+                <div class="about-text">
+                    <h2>Your Vision, Amplified by AI</h2>
+                    <p>In a world focused on automation, we champion the human element. We founded Effect 31 on a simple principle: artificial intelligence should serve artistry, unlocking new frontiers for the ideas that begin with us.</p>
+                    <p>We specialize in bringing your vision to life, whether through iconic brand and logo design or breathtaking digital art projects. Our process is a unique partnership between our creative experts and our powerful AI toolset, ensuring your voice is not just heard, but magnified.</p>
+                    <p>Choose Effect 31 to build a brand that is more than just data-driven—it's soul-driven. Let's create something extraordinary, together.</p>
                 </div>
-                <div class="stats fade-in">
+                <div class="stats">
                     <div class="stat">
                         <span class="stat-number">150+</span>
                         <span>Projects Delivered</span>
@@ -514,11 +511,10 @@
         </div>
     </section>
 
-    <!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <p>Ready to transform your business with AI? Let's discuss your project and explore how we can help you achieve your goals.</p>
+            <h2 class="section-title">Let's Create Together</h2>
+            <p>Have an idea ready to be amplified? A vision waiting to be brought to life? We'd love to hear about it. Reach out to begin our creative partnership.</p>
             
             <div class="contact-form">
                 <div class="form-group">
@@ -541,14 +537,121 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
         <div class="container">
-            <p>&copy; 2025 Effect 31. All rights reserved. | Empowering businesses through intelligent technology.</p>
+            <p>&copy; 2025 Effect 31. All rights reserved. | Human Ingenuity, Amplified by AI.</p>
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script>
+        // Particles.js configuration
+        particlesJS("particles-js", {
+            "particles": {
+                "number": {
+                    "value": 80,
+                    "density": {
+                        "enable": true,
+                        "value_area": 800
+                    }
+                },
+                "color": {
+                    "value": "#ff6b35"
+                },
+                "shape": {
+                    "type": "circle",
+                    "stroke": {
+                        "width": 0,
+                        "color": "#000000"
+                    },
+                    "polygon": {
+                        "nb_sides": 5
+                    }
+                },
+                "opacity": {
+                    "value": 0.5,
+                    "random": false,
+                    "anim": {
+                        "enable": false,
+                        "speed": 1,
+                        "opacity_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 3,
+                    "random": true,
+                    "anim": {
+                        "enable": false,
+                        "speed": 40,
+                        "size_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#ff6b35",
+                    "opacity": 0.4,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 6,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                    "attract": {
+                        "enable": false,
+                        "rotateX": 600,
+                        "rotateY": 1200
+                    }
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "repulse"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 400,
+                        "line_linked": {
+                            "opacity": 1
+                        }
+                    },
+                    "bubble": {
+                        "distance": 400,
+                        "size": 40,
+                        "duration": 2,
+                        "opacity": 8,
+                        "speed": 3
+                    },
+                    "repulse": {
+                        "distance": 200,
+                        "duration": 0.4
+                    },
+                    "push": {
+                        "particles_nb": 4
+                    },
+                    "remove": {
+                        "particles_nb": 2
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+
         // Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -563,45 +666,6 @@
             });
         });
 
-        // Add animation on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.animation = entry.target.dataset.animation || 'fadeInUp 1s ease-out';
-                }
-            });
-        }, observerOptions);
-
-        // Observe service cards
-        document.querySelectorAll('.service-card').forEach(card => {
-            card.dataset.animation = 'fadeInUp 1s ease-out';
-            observer.observe(card);
-        });
-
-        // Navbar background on scroll
-        window.addEventListener('scroll', () => {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 100) {
-                nav.style.background = 'rgba(47, 47, 47, 0.98)';
-            } else {
-                nav.style.background = 'rgba(47, 47, 47, 0.95)';
-            }
-        });
-
-        // Add floating animation to service icons
-        document.querySelectorAll('.service-icon').forEach(icon => {
-            icon.addEventListener('mouseenter', () => {
-                icon.style.animation = 'float 2s ease-in-out infinite';
-            });
-            icon.addEventListener('mouseleave', () => {
-                icon.style.animation = '';
-            });
-        });
     </script>
 </body>
 </html>
